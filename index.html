@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Alves Loja</title>
+<meta name="claude:search" content="Amostra de loja virtual de uma loja de materiais: espumas, plásticos, curvin, grama sintética, tatames, capachos e colas, vendidos por metro ou por unidade. Abre com um capacho de boas-vindas se desenrolando; o visitante filtra produtos, calcula a metragem, monta o carrinho e finaliza com retirada na loja. Inclui uma demonstração de atendimento no WhatsApp com automação simples ou robusta. Visual azul e branco, moderno, com parallax suave.">
+<meta name="description" content="Casa Alves, Lauro de Freitas: espumas, plásticos, curvin, grama sintética e pisos por metro ou unidade. Escolha, calcule e retire na loja.">
+<link rel="icon" href="assets/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <div class="stage">
+    <div class="mat">
+      <div class="surf"><span>Bem-vindo</span></div>
+      <div class="roll"></div>
+    </div>
+    <div class="matShadow"></div>
+  </div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<pattern id="pGing" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#fbf4ef"/><rect width="20" height="40" fill="#e03a2c" opacity=".55"/><rect width="40" height="20" fill="#e03a2c" opacity=".55"/></pattern>
+<pattern id="pFlor" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="#f6f1e6"/><g fill="#d94f6b"><circle cx="15" cy="15" r="5"/><circle cx="23" cy="15" r="5"/><circle cx="19" cy="9" r="5"/><circle cx="19" cy="21" r="5"/></g><circle cx="19" cy="15" r="3" fill="#f5b400"/><g fill="#3b8a5a"><ellipse cx="45" cy="44" rx="9" ry="4" transform="rotate(-30 45 44)"/><ellipse cx="38" cy="50" rx="7" ry="3" transform="rotate(25 38 50)"/></g></pattern>
+<pattern id="pFoam" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#f2d77e"/><circle cx="5" cy="6" r="2.2" fill="#d9b85a"/><circle cx="15" cy="4" r="1.4" fill="#e0c066"/><circle cx="12" cy="14" r="2.6" fill="#d4b154"/><circle cx="3" cy="17" r="1.3" fill="#ddbd62"/><circle cx="19" cy="18" r="1.8" fill="#d9b85a"/></pattern>
+<pattern id="pCoin" width="26" height="26" patternUnits="userSpaceOnUse"><rect width="26" height="26" fill="#25282f"/><circle cx="13" cy="13" r="7" fill="#33373f"/><circle cx="12" cy="12" r="6" fill="none" stroke="#4a4f59" stroke-width="1.2"/></pattern>
+<pattern id="pCoinG" width="26" height="26" patternUnits="userSpaceOnUse"><rect width="26" height="26" fill="#6b7180"/><circle cx="13" cy="13" r="7" fill="#7a808f"/><circle cx="12" cy="12" r="6" fill="none" stroke="#959baa" stroke-width="1.2"/></pattern>
+<pattern id="pCoir" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#b9874a"/><path d="M0 8L8 0M-2 2L2-2M6 10L10 6" stroke="#9c6d34" stroke-width="1.6"/></pattern>
+<pattern id="pFiber" width="50" height="50" patternUnits="userSpaceOnUse"><rect width="50" height="50" fill="#eef3fb"/><g fill="#fff" stroke="#d5deee"><circle cx="12" cy="14" r="11"/><circle cx="30" cy="10" r="9"/><circle cx="38" cy="32" r="12"/><circle cx="16" cy="36" r="10"/></g></pattern>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .35 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+<linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8f4ff"/><stop offset="1" stop-color="#b8d4ee"/></linearGradient>
+</defs>
+</svg>
+
+<header class="hd" id="hd">
+  <div class="wrap hdIn">
+    <a class="logo" href="#inicio"><img src="assets/logo.webp" alt="Logotipo Casa Alves" width="44" height="44"><span>Casa Alves</span></a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#produtos">Produtos</a><a href="#medida">Calcular medida</a><a href="#retirada">Retirada</a><a href="#loja">A loja</a>
+    </nav>
+    <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2"/></svg><input id="q" type="search" placeholder="Buscar material" aria-label="Buscar produtos"></label>
+    <button class="btn cartBtn" id="openCart" aria-label="Abrir carrinho"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11h11.3L21 8H6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="20" r="1.6" fill="currentColor"/><circle cx="18" cy="20" r="1.6" fill="currentColor"/></svg><i id="cnt">0</i></button>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="wrap heroIn">
+    <div class="heroTxt">
+      <p class="kick"><svg width="34" height="16" viewBox="0 0 34 16" aria-hidden="true"><path d="M1 15L11 5l10 10M13 7l6-6 14 14" fill="none" stroke="currentColor" stroke-width="2"/></svg>Lauro de Freitas · há 10 anos</p>
+      <h1>Na medida da sua casa.</h1>
+      <p class="lead">Espumas, plásticos, curvin, grama e pisos por metro ou por unidade. Escolha, veja o preço na hora e retire na loja.</p>
+      <div class="acts"><a class="btn b1" href="#produtos">Ver produtos</a><button class="btn b2" data-chat>Falar com a gente</button></div>
+      <ul class="facts">
+        <li><b>10 anos</b><span>loja de família</span></li>
+        <li><b>Por metro</b><span>corte na medida</span></li>
+        <li><b>Seg a sáb</b><span>8h às 17h</span></li>
+      </ul>
+    </div>
+    <div class="heroPic" id="heroPic">
+      <svg class="roofLine" viewBox="0 0 600 260" aria-hidden="true"><path d="M20 250L210 70l190 180M250 110l110-100 230 240" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="6" stroke-linejoin="round"/></svg>
+      <div class="sw sw1" data-speed="0.82" data-art="grama:0"><span>Grama sintética</span></div>
+      <div class="sw sw2" data-speed="1.12" data-art="espuma:2"><span>Espuma D28</span></div>
+      <div class="sw sw3" data-speed="0.9" data-art="mesa:0"><span>Plástico de mesa</span></div>
+      <div class="sw sw4" data-speed="1.2" data-art="curvin:2"><span>Curvin Uruguai</span></div>
+      <div class="gabiWrap" data-speed="0.95"><img src="assets/gabi.webp" alt="Ilustração da Gabriela, da Casa Alves" width="190" height="190"></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="mq" id="mq"></div></div>
+
+<main class="wrap sec" id="produtos">
+  <div class="sech rv">
+    <div><h2>Materiais da loja</h2><p class="muted">Toque num produto para ver usos, medidas e calcular o preço.</p></div>
+    <span class="note">Amostra para apresentação: produtos reais da loja, preços e medidas ilustrativos.</span>
+  </div>
+  <div class="cats rv" id="cats" role="group" aria-label="Categorias"></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>Nada encontrado. Tente outro nome ou fale com a gente no WhatsApp.</div>
+</main>
+
+<section class="layer calcBand" id="medida">
+  <div class="wrap calcIn">
+    <div class="rv">
+      <h2>Calcule antes de sair de casa.</h2>
+      <p class="lead2">Escolha o material, arraste até a medida que você precisa e veja o preço na hora. A equipe confere o corte antes da retirada.</p>
+      <div class="cchips" id="cProd" role="group" aria-label="Material"></div>
+      <div class="cchips sm" id="cOpt" role="group" aria-label="Opção"></div>
+      <label class="rangeL" for="cRange">Comprimento <b id="cLen">3 m</b></label>
+      <input type="range" id="cRange" min="0.5" max="15" step="0.5" value="3">
+    </div>
+    <div class="calcOut rv">
+      <div class="piece" id="cPiece"></div>
+      <p class="cMeta" id="cMeta"></p>
+      <p class="cTot price" id="cTot"></p>
+      <button class="btn bw" id="cAdd">Adicionar ao carrinho</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec how" id="retirada">
+  <div class="wrap">
+    <div class="sech rv"><div><h2>Comprou, separou, retirou.</h2><p class="muted">Sem frete e sem espera: você busca na loja quando quiser, dentro do horário.</p></div></div>
+    <div class="steps">
+      <div class="st rv"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="16" width="48" height="34" rx="8" fill="#eaf1fd"/><rect x="8" y="16" width="48" height="34" rx="8" fill="none" stroke="#244e9a" stroke-width="3"/><path d="M18 30h28M18 39h16" stroke="#244e9a" stroke-width="3" stroke-linecap="round"/></svg><h3>Escolha e pague</h3><p>Monte o carrinho com a metragem certa e pague por Pix ou link.</p></div>
+      <div class="st rv"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="#eaf1fd" stroke="#244e9a" stroke-width="3"/><path d="M21 33l8 8 15-17" stroke="#244e9a" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>A gente separa</h3><p>A equipe corta, confere e avisa pelo WhatsApp quando estiver pronto.</p></div>
+      <div class="st rv"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 30L32 12l22 18v24H10z" fill="#eaf1fd" stroke="#244e9a" stroke-width="3" stroke-linejoin="round"/><rect x="26" y="38" width="12" height="16" fill="#244e9a"/></svg><h3>Retire na loja</h3><p>Segunda a sábado, das 8h às 17h. Pode vir ou chamar um Uber para buscar.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="layer about" id="loja">
+  <div class="wrap aboutIn">
+    <div class="aboutPic" data-speed="0.92"><img src="assets/gabi.webp" alt="Ilustração da Gabriela sorrindo com a camiseta azul da Casa Alves" width="300" height="300"></div>
+    <div class="rv">
+      <h2>Loja de família, atendimento de gente.</h2>
+      <p>Há 10 anos a Casa Alves atende Lauro de Freitas com variedade de materiais e conversa olho no olho. A loja passou de pai para filha, e o jeito de atender continua o mesmo: tirar a dúvida, indicar o material certo e cortar na medida.</p>
+      <p>No site ou no WhatsApp, quem responde conhece cada produto da prateleira.</p>
+      <button class="btn b1" data-chat>Falar com a Casa Alves</button>
+    </div>
+  </div>
+</section>
+
+<footer class="layer ft">
+  <div class="wrap ftIn">
+    <div><img src="assets/logo.webp" alt="Casa Alves" width="64" height="64"><p>Comércio varejista em Lauro de Freitas, BA.</p></div>
+    <div><b>Endereço</b><p>Praça Martiniano Maia, Centro<br>Lauro de Freitas, BA · 42702-720</p></div>
+    <div><b>Horário</b><p>Segunda a sábado<br>8h às 17h</p></div>
+    <div><b>Contato</b><p>Instagram <a href="https://www.instagram.com/casaalveslf/">@casaalveslf</a><br>WhatsApp: número em definição</p></div>
+  </div>
+  <div class="wrap ftBot"><span>Pix, link de pagamento e cartão na loja · Somente retirada</span><span>Amostra de apresentação · Femik</span></div>
+</footer>
+
+<div class="demo" role="group" aria-label="Demonstração do WhatsApp"><span>WhatsApp:</span><button id="mSimp" aria-pressed="false">Simples</button><button id="mRob" aria-pressed="true">Robusta</button></div>
+<p class="fabTip" id="fabTip">Oi! Ficou em dúvida sobre a medida? Me chama aqui.</p>
+<button class="btn fab" id="fab" data-chat><img src="assets/gabi.webp" alt="" width="40" height="40">WhatsApp</button>
+
+<div class="ov" id="ov"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mName"><div class="mbox" id="mbox"></div></div>
+<aside class="drawer" id="drawer" aria-label="Carrinho">
+  <div class="dh"><h2>Seu carrinho</h2><button class="x" id="closeCart" aria-label="Fechar carrinho">×</button></div>
+  <div class="db" id="cartBody"></div>
+  <div class="df" id="cartFoot"></div>
+</aside>
+<div class="chat" id="chat" role="dialog" aria-label="Atendimento no WhatsApp">
+  <div class="chh"><img src="assets/gabi.webp" alt="" width="42" height="42"><div><b>Casa Alves</b><small>online</small></div><button class="x" id="closeChat" aria-label="Fechar conversa">×</button></div>
+  <div class="mode" id="modeNote"></div>
+  <div class="msgs" id="msgs"></div>
+  <form class="chf" id="chForm"><input id="chIn" autocomplete="off" placeholder="Escreva uma mensagem" aria-label="Mensagem"><button aria-label="Enviar">➤</button></form>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
