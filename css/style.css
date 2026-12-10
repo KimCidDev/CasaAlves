@@ -4,21 +4,21 @@
    COLOUR  branco dominante, azul royal do logo como única cor forte, céu claro como tinta de apoio; vermelho só na etiqueta de oferta
    TYPE    Jost (geométrica, como o logo) + Inter
    LAYOUT  laptop: título grande à esquerda, painel à direita; seções empilhadas com cantos arredondados que sobem uma sobre a outra; celular: tudo em coluna */
-:root{color-scheme:light dark;
-  --bg:light-dark(#ffffff,#0a1230);
-  --ink:light-dark(#0f1b33,#eef2fb);
-  --mut:light-dark(#55617d,#a9b4d0);
-  --sky:light-dark(#eef4fe,#131d45);
-  --sky2:light-dark(#dfe9fb,#1a275a);
-  --line:light-dark(#e1e8f4,#24316a);
-  --card:light-dark(#ffffff,#111a40);
+:root{color-scheme:light;
+  --bg:#ffffff;
+  --ink:#0f1b33;
+  --mut:#55617d;
+  --sky:#eef4fe;
+  --sky2:#dfe9fb;
+  --line:#e1e8f4;
+  --card:#ffffff;
   --blue:#244e9a;
   --blueL:#3567c8;
-  --blueT:light-dark(#244e9a,#9db9f2);
+  --blueT:#244e9a;
   --red:#e03a2c;
-  --ok:light-dark(#137a4b,#5fd39b)}
+  --ok:#137a4b}
 :root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;padding-top:var(--hdH,76px);background:var(--bg);color:var(--ink);font:16px/1.6 Inter,Arial,sans-serif;overflow-x:clip}
@@ -315,3 +315,12 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
 .noKey code{font-size:13px;overflow-wrap:anywhere}
 .err{color:#b42318;font-size:14px;margin:0}
 .btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
+
+/* chat em tela cheia no celular, acompanhando o teclado */
+@media(max-width:600px){
+.chat{left:0;right:0;top:0;bottom:auto;width:100%;height:var(--vvh,100%);border-radius:0;transform-origin:bottom center}
+.chat .mode span:first-child{font-size:12px}
+.chh{padding:10px 12px}
+.m{font-size:16px}
+}
+body.chatOpen{overflow:hidden}

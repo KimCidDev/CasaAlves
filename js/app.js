@@ -128,7 +128,7 @@ $('#drawer').addEventListener('click',async e=>{const t=e.target.closest('button
 function openCart(){renderCart();$('#drawer').classList.add('on');ov.classList.add('on')}
 function closeAll(){modal.classList.remove('on');$('#drawer').classList.remove('on');ov.classList.remove('on')}
 $('#openCart').onclick=openCart;$('#closeCart').onclick=closeAll;ov.onclick=closeAll;
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAll();$('#chat').classList.remove('on')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAll();closeSim()}});
 renderCart();
 
 /* simulação da automação no WhatsApp: simples × robusta */
@@ -157,6 +157,8 @@ function rSeller(sum){ctx=null;say(`Claro! Com quem você prefere falar?`);quick
 const rHand=(n,sum)=>say(`Pronto, já chamei ${n} e passei o resumo da conversa${sum?` (${sum})`:''}, assim você não precisa repetir nada. ${n} continua por aqui em instantes.`);
 const nums=t=>(t.match(/\d+(?:[.,]\d+)?/g)||[]).map(x=>parseFloat(x.replace(',','.')));
 
+function suggest(){quick([['Reformar cadeiras ou sofá',()=>brain('Quero reformar 6 cadeiras')],['Orçamento de grama por medida',()=>brain('Quanto de grama para uma varanda de 3 x 4 m?')],['Procuro um item que não achei no site',()=>brain('Vocês têm plástico bolha?')]])}
+let greeted=false;function greet(sal){if(greeted){say('Tudo ótimo por aqui, obrigado por perguntar! 😊 E com você? Me conta o que você está precisando que eu te ajudo.');return suggest()}greeted=true;say(`${sal}! Que bom te ver por aqui 😊 Sou o atendimento da Casa Alves e posso te ajudar a escolher o material, calcular a medida e já deixar o pedido separado para retirar. O que você está precisando hoje?`);suggest()}
 /* Fluxo 1: reforma de cadeiras, bancos e estofados */
 function chairsAsk(){ctx={f:'chairs'};say('Que legal, uma reforma deixa o móvel com cara de novo! 😊 Para eu te indicar o material e a quantidade certa: quantas peças são e qual o tamanho do assento, mais ou menos? Pode mandar assim: 6 cadeiras, 45 x 45 cm.')}
 function chairsCalc(t){const v=nums(t);const n=Math.max(1,Math.round(v[0]||6));let a=v[1]||45,b=v[2]||a;if(a>150){a=45;b=45}
@@ -179,7 +181,7 @@ function areaCalc(t,id){const v=nums(t).filter(x=>x>0&&x<100);if(v.length<2){say
  else offerOrder(items,true)}
 
 /* Fluxo 3: item fora do catálogo do site: acolhe, coleta o que falta e transfere com resumo */
-function outAsk(t){const m=t.match(/(?:sobre|tem|têm|vende[m]?|procuro|preciso de|queria)\s+(?:o |a |um |uma )?([a-zçãõáéíóúâêô ]{3,40})/i);const item=m?m[1].replace(/\b(voc[eê]s?|a[ií]|hoje|por favor)\b/gi,'').trim():'esse item';
+function outAsk(t){const m=t.match(/(?:sobre|tem|têm|vende[m]?|procuro|procurando|preciso de|queria|quero comprar|quero|comprar)\s+(?:o |a |um |uma |de )?([a-zçãõáéíóúâêô ]{3,40})/i);const item=m?m[1].replace(/\b(voc[eê]s?|a[ií]|hoje|por favor)\b/gi,'').trim():'esse item';
  ctx={f:'out',item};say(`Entendi, você está procurando ${item}. Ele ainda não está no catálogo do site, mas a loja tem muita coisa que não aparece aqui. Para a equipe conferir o estoque rapidinho: é para usar em quê, e de quanto você precisa?`)}
 function outDone(t){const item=ctx.item;const sum=`${item}: ${t.slice(0,80)}`;ctx=null;
  say(`Anotado! Já passei para a equipe com o resumo (${sum}), assim ninguém vai te perguntar de novo. ${/^(1[0-3])$/.test(String(new Date().getHours()))?'Agora é horário de pico, mas':'Normalmente'} em poucos minutos alguém confirma estoque e preço por aqui.`);
@@ -197,13 +199,20 @@ function brain(t){if(orderReply(t))return;const n=norm(t);
  if(/entreg|frete|uber|retir|endereco|onde fica/.test(n))return say('A gente trabalha só com retirada na loja, em Lauro de Freitas. Muita gente paga por Pix e chama um Uber para buscar: assim que o pedido estiver separado, te aviso por aqui.');
  if(/pix|pag|cartao|link/.test(n))return say('Pode pagar por Pix ou link de pagamento. Se quiser, monto o pedido aqui mesmo e te mando o código.');
  const hits=P.filter(p=>keys[p.id].some(k=>n.includes(k)));
- if(!hits.length)return outAsk(t);
+ if(!hits.length){
+  if(/^(oi+|ola+|opa|e ai|eai|bom dia|boa tarde|boa noite|tudo bem|tudo bom|alo|hey|hello)\b/.test(n.trim())){const h=new Date().getHours();return greet(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')}
+  if(/obrigad|valeu|brigad|agradec/.test(n))return say('Imagina, foi um prazer! 💙 Se precisar de mais alguma coisa, é só chamar. Estamos de segunda a sábado, das 8h às 17h.');
+  if(/^(ok|okay|beleza|blz|certo|show|perfeito|combinado|ta bom|tá bom|joia)\b/.test(n.trim()))return say('Combinado! 😊 Posso te ajudar com mais alguma coisa?');
+  if(/tchau|ate mais|ate logo|falou/.test(n))return say('Até mais! Foi ótimo falar com você. A Casa Alves fica aqui sempre que precisar 💙');
+  if(/preco|quanto custa|valor|orcamento|promoc|oferta|desconto/.test(n))return say('Claro, te passo o preço na hora! Me diz qual material você procura e, se for por metro, a medida. Por exemplo: "3 metros de curvin" ou "grama para 3 x 4 m".'),suggest();
+  if(/\b(tem|tenho|tens|vende|vendem|procur|precis|queria|quero|sobre|onde acho|trabalham com)\b/.test(n)&&n.split(' ').length>1)return outAsk(t);
+  say('Me conta um pouquinho mais para eu te ajudar direitinho 😊 Você está procurando algum material, quer um orçamento por medida ou tem um pedido para acompanhar?');return suggest()}
  const p=hits[0];const mm=n.match(/(\d+(?:[.,]\d+)?)\s*(m\b|metro)/);const cm=n.match(/(\d+)\s*cm/);let i=0;
  if(cm){const f=p.opts.findIndex(o=>o[0].startsWith(cm[1]+' '));if(f>=0)i=f}
  const o=p.opts[i];let r=`Boa pergunta! ${p.name} (${o[0]}) é ${p.uso[0].charAt(0).toLowerCase()+p.uso[0].slice(1)}. ${p.uso[1]}.\n`;
  if(p.unit==='m'){const q=mm?parseFloat(mm[1].replace(',','.')):0;r+=`Vendemos por metro, com ${p.w} de largura: ${o[0]} sai a ${brl(o[1])} o metro.${q?`\n${num(q)} m ficam ${brl(q*o[1])}.`:' Me diz quantos metros você precisa que eu já calculo.'}`;say(r);if(q)offerOrder([{p,o:i,q}],true);else ctx=null}
  else{r+=`Opções: ${p.opts.map(x=>x[0]+' por '+brl(x[1])).join(', ')}.`;say(r);offerOrder([{p,o:i,q:1}],false)}}
-function start(){msgs.innerHTML='';ctx=null;
+function start(){msgs.innerHTML='';ctx=null;greeted=false;
  say(mode==='rob'?'Simulação da automação robusta: escreva do seu jeito.':'Simulação da automação simples: menu de opções.','in');
  say('Olá! Aqui é a Casa Alves 💙 Como posso te ajudar hoje?');
  if(mode==='simp')menu();
@@ -211,10 +220,13 @@ function start(){msgs.innerHTML='';ctx=null;
  const last=Object.keys(ORD).pop();if(last)say(`Dica da demonstração: envie o código ${last} para ver a automação conferir o pedido.`)}
 function simple(v){if(codeRe.test(v)){const f=findOrder(v);say(`Recebemos o código ${f.c}. Um vendedor vai conferir o pedido e te mandar o Pix ou o link de pagamento.`);return}say('Não entendi sua mensagem. Escolha uma opção do menu:');menu()}
 $('#chForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#chIn').value.trim();if(!v)return;say(v,'out');$('#chIn').value='';reply(()=>mode==='rob'?brain(v):simple(v))});
-function openSim(m,first){$('#chat').classList.add('on');setMode(m);if(first){say(first,'out');reply(()=>mode==='rob'?brain(first):simple(first))}setTimeout(()=>$('#chIn').focus(),80)}
+const chatEl=$('#chat');function fitChat(){const vv=window.visualViewport;if(!vv)return;chatEl.style.setProperty('--vvh',vv.height+'px');if(innerWidth<=600)chatEl.style.top=vv.offsetTop+'px';else chatEl.style.top=''}
+if(window.visualViewport){visualViewport.addEventListener('resize',()=>{fitChat();msgs.scrollTop=msgs.scrollHeight});visualViewport.addEventListener('scroll',fitChat)}
+function closeSim(){chatEl.classList.remove('on');document.body.classList.remove('chatOpen')}
+function openSim(m,first){chatEl.classList.add('on');document.body.classList.add('chatOpen');fitChat();setMode(m);if(first){say(first,'out');reply(()=>mode==='rob'?brain(first):simple(first))}if(innerWidth>600)setTimeout(()=>$('#chIn').focus(),80)}
 function setMode(m){mode=m;$('#mSimp').setAttribute('aria-pressed',m==='simp');$('#mRob').setAttribute('aria-pressed',m==='rob');start()}
 document.querySelectorAll('[data-sim]').forEach(b=>b.addEventListener('click',()=>{closeAll();openSim(b.dataset.sim)}));
-$('#closeChat').onclick=()=>$('#chat').classList.remove('on');
+$('#closeChat').onclick=closeSim;
 $('#mSimp').onclick=()=>setMode('simp');$('#mRob').onclick=()=>setMode('rob');
 
 /* parallax suave e entradas de seção */
