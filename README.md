@@ -19,8 +19,9 @@ Abra `index.html` no navegador, ou acesse a versão no GitHub Pages (branch `mai
 - `index.html`: a página
 - `css/style.css`: estilos
 - `js/app.js`: produtos, carrinho, calculadora, chat e animações
-- `assets/`: logo e ilustração da Gabriela
+- `js/config.js`: WhatsApp, Instagram e chave de teste do Stripe
+- `assets/`: logo, fotos do mostruário e `assets/produtos/` com as fotos dos produtos
 
 ## Estado
 
-Protótipo para validação (v2). Preços, medidas e regras de corte são ilustrativos. As ilustrações dos produtos serão trocadas por fotos.
+Mockup v3 para apresentação. Preços, ofertas, medidas e opções são ilustrativos. O chat é uma simulação da automação; o botão verde leva ao WhatsApp real da loja. O pagamento usa o Stripe em modo de teste: cole a chave publicável de teste (`pk_test_…`) em `js/config.js` para ativar.
